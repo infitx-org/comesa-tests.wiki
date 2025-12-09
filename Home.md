@@ -1,105 +1,75 @@
 # Test Cases Summary
 
-### Summary of Test Cases
+### Summarized Test Cases
 
-#### **FXQuotes Test Cases**
-- **DRPP-GP-09 (FXP Timeout in Currency Conversion):**
-  - Objective: Validate FXP timeout handling across interscheme combinations.
-  - Expected Result: Transfer fails with a timeout error; error is logged, monitored, and the payer FSP is notified.
-  
-- **DRPP-GP-10 (FXP Processing Errors in Currency Conversion):**
-  - Objective: Validate FXP processing error handling across interscheme combinations.
-  - Expected Result: Transfer fails with a processing error; error is logged, monitored, and the payer FSP is notified.
+#### FX Quotes Test Cases (`fxquotes_quotes_test_cases.json`)
+- **DRPP-GP-09**: Validate FXP timeout handling across interscheme combinations.
+  - **Expected Result**: Transfer fails with timeout error; logged, monitored, and payer FSP notified of failure.
 
-- **DRPP-GP-13 (Quoting Service Timeout):**
-  - Objective: Validate Quoting Service timeout handling for each scheme.
-  - Expected Result: Transfer fails with a timeout error; error is logged, monitored, and the payer FSP is notified.
-  
-- **DRPP-GP-14 (Quoting Service Processing Error):**
-  - Objective: Validate Quoting Service processing errors for each scheme.
-  - Expected Result: Transfer fails with a processing error; error is logged, monitored, and the payer FSP is notified.
+- **DRPP-GP-10**: Validate FXP processing error handling across interscheme combinations.
+  - **Expected Result**: Transfer fails with processing error; logged, monitored, and payer FSP notified of failure.
 
----
+- **DRPP-GP-13**: Validate quoting service timeout handling for each scheme.
+  - **Expected Result**: Transfer fails with timeout error; logged, monitored, and payer FSP notified of failure.
 
-#### **FXTransfers Test Cases**
-- **DRPP-GP-15 (FXP Timeout in Transfer Process):**
-  - Objective: Validate FXP timeout handling across interscheme combinations.
-  - Expected Result: Timeout error occurs in FXP response without impacting DFSP positions.
+- **DRPP-GP-14**: Validate quoting service processing errors for each scheme.
+  - **Expected Result**: Transfer fails with processing error; logged, monitored, and payer FSP notified of failure.
 
-- **DRPP-GP-16 (FXP Processing Errors in Transfer Process):**
-  - Objective: Validate FXP processing error handling across interscheme combinations.
-  - Expected Result: Processing error occurs in FXP response without impacting DFSP positions.
+#### FX Transfers Test Cases (`fxtransfers_transfers_test_cases.json`)
+- **DRPP-GP-15**: Validate FXP timeout handling in transfer process.
+  - **Expected Result**: Timeout error in FXP response without impacting DFSP positions.
 
-- **DRPP-GP-17 (FXP Sends ABORTED State in Transfer Process):**
-  - Objective: Validate FXP service ABORTED state response across interscheme combinations.
-  - Expected Result: ABORTED state occurs in FXP response without impacting DFSP positions.
+- **DRPP-GP-16**: Validate FXP processing error handling in transfer process.
+  - **Expected Result**: Processing error in FXP response without impacting DFSP positions.
 
-- **DRPP-GP-18 (Transfer Service Timeout):**
-  - Objective: Validate transfer service timeout handling across interscheme combinations.
-  - Expected Result: Timeout error in transfer service response without impacting DFSP positions.
+- **DRPP-GP-17**: Validate FXP service ABORTED state response in transfer process.
+  - **Expected Result**: ABORTED state in FXP response without impacting DFSP positions.
 
-- **DRPP-GP-19 (Transfer Service Processing Error):**
-  - Objective: Validate transfer service processing errors across interscheme combinations.
-  - Expected Result: Processing error in transfer service response without impacting DFSP positions.
+- **DRPP-GP-18**: Validate transfer service timeout handling across interscheme combinations.
+  - **Expected Result**: Timeout error in transfer service response without impacting DFSP positions.
 
-- **DRPP-GP-20 (Transfer Service Sends ABORTED State):**
-  - Objective: Validate Transfer service ABORTED state response across interscheme combinations.
-  - Expected Result: ABORTED state occurs in transfer service response without impacting DFSP positions.
+- **DRPP-GP-19**: Validate transfer service processing errors across interscheme combinations.
+  - **Expected Result**: Processing error in transfer service response without impacting DFSP positions.
 
-- **DRPP-GP-21 (Payee Transfer Service Timeout for Merchant Payment):**
-  - Objective: Validate Merchant Payment Transfer service timeout handling across interscheme combinations.
-  - Expected Result: Timeout error in transfer service response without impacting DFSP positions.
+- **DRPP-GP-20**: Validate transfer service ABORTED state response across interscheme combinations.
+  - **Expected Result**: ABORTED state in transfer service response without impacting DFSP positions.
 
-- **DRPP-GP-22 (Payee Transfer Service Processing Error for Merchant Payment):**
-  - Objective: Validate Merchant Payment Transfer service processing errors across interscheme combinations.
-  - Expected Result: Processing error in transfer service response without impacting DFSP positions.
+- **DRPP-GP-21**: Validate merchant payment transfer service timeout handling.
+  - **Expected Result**: Timeout error in transfer service response without impacting DFSP positions.
 
-- **DRPP-GP-23 (Payee Transfer Service Sends ABORTED State for Merchant Payment):**
-  - Objective: Validate Merchant Payment Transfer service ABORTED state response across interscheme combinations.
-  - Expected Result: ABORTED state occurs in transfer service response without impacting DFSP positions.
+- **DRPP-GP-22**: Validate merchant payment transfer service processing errors.
+  - **Expected Result**: Processing error in transfer service response without impacting DFSP positions.
 
----
+- **DRPP-GP-23**: Validate merchant payment transfer service ABORTED state response.
+  - **Expected Result**: ABORTED state in transfer service response without impacting DFSP positions.
 
-#### **Happy Path Test Cases**
-- **DRPP-GP-01 (Send Money - Source Currency, Multiple FXPs):**
-  - Objective: Validate successful transaction completion across interscheme combinations.
-  - Expected Result: Successful transaction completion.
+#### Happy Path Test Cases (`happy-path.json`)
+- **DRPP-GP-01**: Validate successful transaction completion across interscheme combinations.
+  - **Expected Result**: Successful transaction completion.
 
-- **DRPP-GP-03 (Merchant Payment - Target Currency, Multiple FXPs):**
-  - Objective: Validate successful merchant transaction completion across interscheme combinations.
-  - Expected Result: Successful merchant transaction completion.
+- **DRPP-GP-03**: Validate successful merchant transaction completion across interscheme combinations.
+  - **Expected Result**: Successful merchant transaction completion.
 
----
+#### Parties Test Cases (`parties_test_cases.json`)
+- **DRPP-GP-04**: Ensure correct party resolution and error handling when party does not exist in any scheme.
+  - **Expected Result**: Appropriate error: Party Not Found.
 
-#### **Parties Test Cases**
-- **DRPP-GP-04 (Party Does Not Exist in Any Scheme):**
-  - Objective: Ensure correct party resolution and error handling across interscheme combinations.
-  - Expected Result: Error returned: "Party Not Found."
-  
-- **DRPP-GP-05 (Party Exists in Multiple Schemes with Different Currencies):**
-  - Objective: Ensure correct party resolution and error handling across interscheme combinations.
-  - Expected Result: Correct party resolution with configured currencies returned.
-  
-- **DRPP-GP-06 (Party Moves from One DFSP to Another in a Single Scheme):**
-  - Objective: Ensure correct party resolution across interscheme combinations.
-  - Expected Result: Smooth transition and correct DFSP returned.
-  
-- **DRPP-GP-08 (DFSP Has Party but Throws Processing Error, Others Return "Party Not Found"):**
-  - Objective: Ensure correct party resolution and error handling across interscheme combinations.
-  - Expected Result: Proper error handling; error returned to Payer.
+- **DRPP-GP-05**: Ensure correct party resolution when a party exists in multiple schemes under different currencies.
+  - **Expected Result**: Correct party resolution with configured currencies returned.
 
----
+- **DRPP-GP-06**: Ensure correct party resolution when a party moves between DFSPs within a single scheme.
+  - **Expected Result**: Smooth transition and correct DFSP returned.
 
-#### **Scheme Tests**
-- **DRPP-GP-12 (COMESA Scheme Rule - Test Payer for Max Outgoing Amount):**
-  - Objective: Ensure enforcement of COMESA scheme rules for outgoing amounts.
-  - Expected Result: Transfer is rejected with error code 4200 and description: "Payer limit error - Emulated scheme: invalid outgoing amount."
+- **DRPP-GP-08**: Handle errors when one DFSP throws a processing error and others return Party Not Found.
+  - **Expected Result**: Proper error handling; error returned to payer.
 
-- **DRPP-GP-11 (COMESA Scheme Rule - Test Payee Incoming Amount):**
-  - Objective: Ensure enforcement of COMESA scheme rules for incoming amounts.
-  - Expected Result: Transfer is rejected with error code 4200 and description: "Payee limit error - Emulated scheme: invalid incoming amount."
+#### Scheme Test Cases (`scheme_tests.json`)
+- **DRPP-GP-12**: Enforce COMESA scheme rules for payer max outgoing amounts.
+  - **Expected Result**: Transfer rejected with error code 4200 and description: 'Payer limit error - Emulated scheme: invalid outgoing amount'.
 
-- **COMESA Scheme Rule - Test for Max Payee Outgoing in Regional Scheme:**
-  - Objective: Ensure enforcement of COMESA scheme rules for regional schemes.
-  - Expected Result: Transfer is rejected with error code 4200 and description: "Payer limit error - Regional scheme: amount limit exceeded." 
+- **DRPP-GP-11**: Enforce COMESA scheme rules for payee max incoming amounts.
+  - **Expected Result**: Transfer rejected with error code 4200 and description: 'Payee limit error - Emulated scheme: invalid incoming amount'.
+
+- **COMESA Scheme Rule - Test for max payee outgoing**: Enforce regional COMESA scheme rules for payee outgoing amounts.
+  - **Expected Result**: Transfer rejected with error code 4200 and description: 'Payer limit error - Regional scheme: amount limit exceeded'.
 

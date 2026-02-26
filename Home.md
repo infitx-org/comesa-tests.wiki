@@ -1,112 +1,131 @@
 # Test Cases Summary
 
-Here is a summarized list of the test cases provided:
-
-### FX Quotes Test Cases
-- **DRPP-GP-09 FXP timeout in currency conversion**
-  - Validate handling of FXP timeout across schemes.
-  - **Expected**: Transfer fails with timeout error; error logged, monitored, and payer FSP notified.
-- **DRPP-GP-10 FXP processing errors in currency conversion**
-  - Validate handling of FXP processing errors across schemes.
-  - **Expected**: Transfer fails with processing error; error logged, monitored, and payer FSP notified.
-- **DRPP-GP-13 Quoting Service Timeout**
-  - Validate handling of Quoting Service timeout per scheme.
-  - **Expected**: Transfer fails with timeout error; error logged, monitored, and payer FSP notified.
-- **DRPP-GP-14 Quoting Service Processing Error**
-  - Validate handling of Quoting Service processing errors per scheme.
-  - **Expected**: Transfer fails with processing error; error logged, monitored, and payer FSP notified.
+Here is the summarized information for the test cases you provided:
 
 ---
 
-### FX Transfers Self-Heal Test Cases
-- **DRPP-GP-28 Self-Heal Fx Transfer Flow PAYER in RESERVED FORWARDED - ABORTED ERROR (in FXP scheme)**
-  - Validate self-healing and successful transaction completion across schemes.
-  - **Expected**: Self-heal and successful completion of stuck transaction.
-- **DRPP-GP-25 Self-Heal PAYER in RESERVED FORWARDED - ABORTED ERROR (Payee scheme)**
-  - Validate error callback handling for stuck transaction.
-  - **Expected**: Successful error callback with correct code and transfer state.
-- **DRPP-GP-24 Self-Heal PAYER in RESERVED FORWARDED - COMMITTED State (Payee scheme)**
-  - Validate self-healing and transaction completion.
-  - **Expected**: Successful transaction completion.
-- **DRPP-GP-26 Self-Heal PAYER stuck in RESERVED FORWARDED COMMITTED in Payee + Regional Scheme**
-  - Validate self-healing and transaction completion.
-  - **Expected**: Successful transaction completion.
-- **DRPP-GP-27 Self-Heal PAYER stuck in RESERVED FORWARDED - ABORTED_ERROR (Payee + Regional Scheme)**
-  - Validate error callback handling for stuck transaction.
-  - **Expected**: Successful error callback with correct code and transfer state.
-- **DRPP-GP-29 Self-Heal PAYER stuck in RESERVED FORWARDED - Regional Scheme Unaware**
-  - Validate abort handling for lost transfer (due to upstream kafka data loss).
-  - **Expected**: Abort the transfer and move to ABORTED finalized state.
+## **FX Quotes Test Cases (fxquotes_quotes_test_cases.json):**
+- **DRPP-GP-09: FXP Timeout in Currency Conversion**
+  - **Objective:** Validate FXP timeout handling across interscheme combinations.
+  - **Expected Result:** Transfer fails with a timeout error. Error is logged, monitored, and notified to the payer FSP.
+
+- **DRPP-GP-10: FXP Processing Errors in Currency Conversion**
+  - **Objective:** Validate FXP processing error handling across interscheme combinations.
+  - **Expected Result:** Transfer fails with a processing error. Error is logged, monitored, and notified to the payer FSP.
+
+- **DRPP-GP-13: Quoting Service Timeout**
+  - **Objective:** Validate quoting service timeout handling across schemes.
+  - **Expected Result:** Transfer fails with a timeout error. Error is logged, monitored, and notified to the payer FSP.
+
+- **DRPP-GP-14: Quoting Service Processing Error**
+  - **Objective:** Validate quoting service processing error handling across schemes.
+  - **Expected Result:** Transfer fails with a processing error. Error is logged, monitored, and notified to the payer FSP.
 
 ---
 
-### FX Transfers Test Cases
-- **DRPP-GP-15 FXP Timeout in Transfer Process**
-  - Validate handling of FXP timeout across schemes.
-  - **Expected**: Timeout error in FXP response; DFSP positions unaffected.
-- **DRPP-GP-16 FXP Processing Errors in Transfer Process**
-  - Validate FXP processing error response handling across schemes.
-  - **Expected**: Processing error in FXP response; DFSP positions unaffected.
-- **DRPP-GP-17 FXP Sends ABORTED State in Transfer Process**
-  - Validate FXP service response for ABORTED state across schemes.
-  - **Expected**: ABORTED state; DFSP positions unaffected.
-- **DRPP-GP-18 Transfer Service Timeout**
-  - Validate handling of transfer service timeout.
-  - **Expected**: Transfer fails with timeout error; DFSP positions unaffected.
-- **DRPP-GP-19 Transfer Service Processing Error**
-  - Validate handling of transfer service processing errors.
-  - **Expected**: Transfer fails with processing error; DFSP positions unaffected.
-- **DRPP-GP-20 Transfer Service Sends ABORTED State**
-  - Validate handling of Transfer service ABORTED state response.
-  - **Expected**: ABORTED state; DFSP positions unaffected.
-- **DRPP-GP-21 Payee Transfer Service Timeout (Merchant Payment)**
-  - Validate handling of Merchant Payment timeout errors.
-  - **Expected**: Timeout error; DFSP positions unaffected.
-- **DRPP-GP-22 Payee Transfer Service Processing Error (Merchant Payment)**
-  - Validate Merchant Payment processing error handling.
-  - **Expected**: Processing error; DFSP positions unaffected.
-- **DRPP-GP-23 Payee Transfer Service Sends ABORTED State (Merchant Payment)**
-  - Validate Merchant Payment ABORTED state response.
-  - **Expected**: ABORTED state; DFSP positions unaffected.
+## **FX Transfers Test Cases (fxtransfers_self_heal_test_cases.json):**
+- **DRPP-GP-28: Self-Heal FX Transfer Flow - Payer Stuck in RESERVED FORWARDED - ABORTED ERROR State in FXP Scheme**
+  - **Objective:** Validate successful transaction completion across interscheme combinations.
+  - **Expected Result:** Transaction completes successfully despite payer being stuck in an errored state. System self-heals.
 
 ---
 
-### Happy Path Test Cases
-- **DRPP-GP-01 Send Money (Source Currency, Multiple FXPs)**
-  - Validate successful transaction completion across schemes.
-  - **Expected**: Successful transaction completion.
-- **DRPP-GP-03 Merchant Payment (Target Currency, Multiple FXPs)**
-  - Validate successful Merchant Payment transaction across schemes.
-  - **Expected**: Successful merchant transaction completion.
+## **FX Transfers Test Cases (fxtransfers_transfers_test_cases.json):**
+- **DRPP-GP-15: FXP Timeout in Transfer Process**
+  - **Objective:** Validate FXP timeout handling across interscheme combinations.
+  - **Expected Result:** Timeout error in FXP response without affecting DFSP positions.
+
+- **DRPP-GP-16: FXP Processing Errors in Transfer Process**
+  - **Objective:** Validate FXP processing error handling across interscheme combinations.
+  - **Expected Result:** Processing error in FXP response without affecting DFSP positions.
+
+- **DRPP-GP-17: FXP Sends ABORTED State in Transfer Process**
+  - **Objective:** Validate FXP ABORTED state response handling.
+  - **Expected Result:** ABORTED state in FXP response without affecting DFSP positions.
+
+- **DRPP-GP-18: Transfer Service Timeout**
+  - **Objective:** Validate transfer service timeout handling across interscheme combinations.
+  - **Expected Result:** Timeout error in transfer service response without affecting DFSP positions.
+
+- **DRPP-GP-19: Transfer Service Processing Error**
+  - **Objective:** Validate transfer service processing errors.
+  - **Expected Result:** Processing error in transfer service response without affecting DFSP positions.
+
+- **DRPP-GP-20: Transfer Service Sends ABORTED State**
+  - **Objective:** Validate transfer service ABORTED state response handling.
+  - **Expected Result:** ABORTED state in response without affecting DFSP positions.
+
+- **DRPP-GP-21: Payee Transfer Service Timeout for Merchant Payment**
+  - **Objective:** Handle Merchant Payment transfer service timeout.
+  - **Expected Result:** Timeout error without affecting DFSP positions.
+
+- **DRPP-GP-22: Payee Transfer Service Processing Error for Merchant Payment**
+  - **Objective:** Handle Merchant Payment transfer service processing errors.
+  - **Expected Result:** Processing error without affecting DFSP positions.
+
+- **DRPP-GP-23: Payee Transfer Service Sends ABORTED State for Merchant Payment**
+  - **Objective:** Handle Merchant Payment transfer service ABORTED state responses.
+  - **Expected Result:** ABORTED state without impacting DFSP positions.
 
 ---
 
-### Parties Test Cases
-- **DRPP-GP-04 Party Does Not Exist in Any Scheme**
-  - Ensure correct party resolution and error handling.
-  - **Expected**: Error returned: "Party Not Found."
-- **DRPP-GP-05 Party Exists in Multiple Schemes Under Different Currencies**
-  - Ensure correct party resolution across schemes.
-  - **Expected**: Return configured currencies properly.
-- **DRPP-GP-06 Party Moves Between DFSPs in a Single Scheme**
-  - Ensure smooth party transition.
-  - **Expected**: Correct DFSP returned.
-- **DRPP-GP-08 DFSP Throws Processing Error and Others Return Party Not Found**
-  - Ensure correct party resolution and error handling.
-  - **Expected**: Proper error handling; error returned to payer.
+## **Happy Path Test Cases (happy-path.json):**
+- **DRPP-GP-01: Send Money (Source Currency, Multiple FXPs)**
+  - **Objective:** Validate successful transaction completion.
+  - **Expected Result:** Successful transaction.
+
+- **DRPP-GP-03: Merchant Payment (Target Currency, Multiple FXPs)**
+  - **Objective:** Validate successful merchant payment completion.
+  - **Expected Result:** Successful merchant payment.
 
 ---
 
-### Scheme Tests Cases
-- **DRPP-GP-12 - COMESA Scheme Rule: Payer Max Outgoing**
-  - Ensure enforcement of COMESA scheme rules for payer limits.
-  - **Expected**: Transfer rejected with error code 4200: 'Payer limit error - invalid outgoing amount.'
-- **DRPP-GP-11 - COMESA Scheme Rule: Payee Max Incoming**
-  - Ensure enforcement of COMESA rules for payee limits.
-  - **Expected**: Transfer rejected with error code 4200: 'Payee limit error - invalid incoming amount.'
-- **COMESA Scheme Rule: Max Payee Outgoing in Regional Scheme**
-  - Ensure enforcement of regional COMESA scheme rules.
-  - **Expected**: Transfer rejected with error code 4200: 'Payer limit error - amount limit exceeded.'
+## **Party Resolution Test Cases (parties_test_cases.json):**
+- **DRPP-GP-04: Party Does Not Exist in Any Scheme**
+  - **Objective:** Ensure proper error handling when a party is not found.
+  - **Expected Result:** Error: Party Not Found.
 
-Let me know if further details are needed!
+- **DRPP-GP-05: Party Exists in Multiple Schemes for Different Currencies**
+  - **Objective:** Ensure correct resolution when a party spans multiple schemes.
+  - **Expected Result:** Correct resolution with configured currencies returned.
+
+- **DRPP-GP-06: Party Moves from One DFSP to Another in a Single Scheme**
+  - **Objective:** Ensure smooth resolution during party movement.
+  - **Expected Result:** Smooth transition with correct DFSP returned.
+
+- **DRPP-GP-08: DFSP Handling Error When Others Return Party Not Found**
+  - **Objective:** Handle errors when a party's DFSP fails while others return "not found."
+  - **Expected Result:** Proper error handling, and error is sent back to the payer.
+
+---
+
+## **Scheme Rules Test Cases (scheme_tests.json):**
+- **DRPP-GP-12: Test Payer for Max Outgoing Transaction (COMESA Scheme)**
+  - **Objective:** Validate enforcement of COMESA scheme rules for outgoing amounts.
+  - **Expected Result:** Transfer rejected with error code 4200: "Payer limit error."
+
+- **DRPP-GP-11: Test Payee for Max Incoming Transaction (COMESA Scheme)**
+  - **Objective:** Validate enforcement of COMESA scheme rules for incoming transactions.
+  - **Expected Result:** Transfer rejected with error code 4200: "Payee limit error."
+
+- **Test for Max Payee Outgoing in Regional Scheme**
+  - **Objective:** Validate COMESA rules for max outgoing in regional schemes.
+  - **Expected Result:** Transfer rejected with error code 4200.
+
+---
+
+## **Transfers Self-Heal Test Cases (transfers_self_heal_test_cases.json):**
+- **DRPP-GP-24: Self-Heal Transfer Flow Stuck in RESERVED FORWARDED - COMMITTED State in Payee Scheme**
+  - **Objective:** Validate successful transaction completion.
+  - **Expected Result:** Successful self-healed transaction completion.
+
+- **DRPP-GP-25: Self-Heal Transfer Flow Stuck in RESERVED FORWARDED - ABORTED ERROR State in Payee Scheme**
+  - **Objective:** Validate error callback for errored state.
+  - **Expected Result:** Successful error callback with correct error code.
+
+- **DRPP-GP-26: Self-Heal Transfer Flow Stuck in RESERVED FORWARDED - COMMITTED State (Payee + Regional Scheme)**
+  - **Objective:** Validate successful transaction completion for regional schemes.
+  - **Expected Result:** Successful transaction self-heal.
+
+- **DRPP-GP-27: Self-Heal Transfer Flow Stuck in RESERVED FORWAR
 
